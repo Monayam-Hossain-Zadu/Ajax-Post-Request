@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+<body>
+    <button onclick="postData()">Upload Data</button>
+
+    <script>
+        function postData(){
+            var URL = 'https://crud.teamrabbil.com/api/v1/CreateProduct';
+            var data = {
+                Img : "M123",
+                ProductCode : "M123",
+                ProductName : "M123",
+                Qty : "M123",
+                TotalPrice : "M123",
+                UnitPrice : "M123"
+            }
+            var requestOption = {
+                method: 'POST',
+                headers: {
+                    'accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+
+            };
+
+            fetch(URL, requestOption)
+            .then(response => response.json())
+            .then(data => console.log(data))
+            .catch(error => console.log(error));
+        }
+    </script>
+</body>
+</html>
